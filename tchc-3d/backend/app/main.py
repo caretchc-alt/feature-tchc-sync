@@ -13,7 +13,9 @@ Validation (422 on failure, FastAPI default):
 import asyncio
 import os
 import re
+import smtplib
 from datetime import datetime
+from email.message import EmailMessage
 
 import websockets
 from fastapi import FastAPI, HTTPException, WebSocket
@@ -33,6 +35,24 @@ DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY", "").strip()
 DEEPGRAM_AGENT_WS_URL = os.getenv(
     "DEEPGRAM_AGENT_WS_URL",
     "wss://agent.deepgram.com/v1/agent/converse",
+)
+
+CARE_NOTIFICATION_EMAIL = (
+    os.getenv("CARE_NOTIFICATION_EMAIL", "care@thecompletehealthcare.com").strip()
+    or "care@thecompletehealthcare.com"
+)
+SMTP_HOST = os.getenv("SMTP_HOST", "").strip()
+try:
+    SMTP_PORT = int(os.getenv("SMTP_PORT", "587"))
+except ValueError:
+    SMTP_PORT = 587
+SMTP_USERNAME = os.getenv("SMTP_USERNAME", "").strip()
+SMTP_PASSWORD = os.getenv("SMTP_PASSWORD", "")
+SMTP_FROM = os.getenv("SMTP_FROM", "").strip() or SMTP_USERNAME
+SMTP_USE_TLS = os.getenv("SMTP_USE_TLS", "true").strip().lower() not in (
+    "false",
+    "0",
+    "no",
 )
 
 _connect_args = (
@@ -203,9 +223,23 @@ class CallbackIn(BaseModel):
 # ---------------------------------------------------------------------------
 app = FastAPI(title="Complete Care API")
 
+_extra_origins = [
+    origin.strip()
+    for origin in os.getenv("CORS_ORIGINS", "").split(",")
+    if origin.strip()
+]
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:3100", "http://127.0.0.1:3000", "http://127.0.0.1:3100", "https://www.tchc.in"],
+    allow_origins=[
+        "http://localhost:3000",
+        "http://localhost:3100",
+        "http://127.0.0.1:3000",
+        "http://127.0.0.1:3100",
+        "https://www.tchc.in",
+        "https://tchc.in",
+        *_extra_origins,
+    ],
+    allow_origin_regex=r"https://([a-z0-9-]+\.)*tchc\.in$",
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -213,6 +247,33 @@ app.add_middleware(
 
 def _success(row_id: int, message: str) -> dict:
     return {"success": True, "id": row_id, "message": message}
+
+
+def _send_notification_email(
+    subject: str, lines: list[str], reply_to: str | None = None
+) -> bool:
+    to_addr = CARE_NOTIFICATION_EMAIL
+    if not (SMTP_HOST and SMTP_USERNAME and SMTP_PASSWORD):
+        print(f"Email notification skipped (SMTP not configured): {subject} -> {to_addr}")
+        return False
+    msg = EmailMessage()
+    msg["Subject"] = subject
+    msg["From"] = SMTP_FROM or SMTP_USERNAME
+    msg["To"] = to_addr
+    if reply_to and "@" in reply_to:
+        msg["Reply-To"] = reply_to
+    msg.set_content("\n".join(lines))
+    try:
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=15) as server:
+            if SMTP_USE_TLS:
+                server.starttls()
+            server.login(SMTP_USERNAME, SMTP_PASSWORD)
+            server.send_message(msg)
+        print(f"Email notification sent: {subject} -> {to_addr}")
+        return True
+    except Exception as exc:
+        print(f"Email notification failed ({subject}): {exc}")
+        return False
 
 
 @app.get("/health")
@@ -228,7 +289,24 @@ def create_appointment(data: AppointmentIn):
         db.add(row)
         db.commit()
         db.refresh(row)
-        return _success(row.id, "Request received. Our care team will call you shortly.")
+        row_id = row.id
+    _send_notification_email(
+        f"TCHC appointment request #{row_id}: {data.name}",
+        [
+            f"Reference: #TCHC-{row_id}",
+            f"Name: {data.name}",
+            f"Phone: {data.phone}",
+            f"Email: {data.email or '-'}",
+            f"Service: {data.service or '-'}",
+            f"Preferred date: {data.preferred_date or '-'}",
+            f"Preferred time: {data.preferred_time or '-'}",
+            f"Message: {data.message or '-'}",
+            "",
+            "Please call the family back shortly.",
+        ],
+        reply_to=data.email,
+    )
+    return _success(row_id, "Request received. Our care team will call you shortly.")
 
 
 @app.get("/api/appointments")
@@ -258,7 +336,19 @@ def create_contact(data: ContactIn):
         db.add(row)
         db.commit()
         db.refresh(row)
-        return _success(row.id, "Thank you. We will call you back shortly.")
+        row_id = row.id
+    _send_notification_email(
+        f"TCHC contact enquiry #{row_id}: {data.name}",
+        [
+            f"Reference: #TCHC-{row_id}",
+            f"Name: {data.name}",
+            f"Phone: {data.phone}",
+            f"Email: {data.email or '-'}",
+            f"Message: {data.message}",
+        ],
+        reply_to=data.email,
+    )
+    return _success(row_id, "Thank you. We will call you back shortly.")
 
 
 @app.post("/api/callback-request")
@@ -268,7 +358,20 @@ def create_callback(data: CallbackIn):
         db.add(row)
         db.commit()
         db.refresh(row)
-        return _success(row.id, "Thank you, we will call you back shortly.")
+        row_id = row.id
+    _send_notification_email(
+        f"TCHC callback request #{row_id}: {data.name}",
+        [
+            f"Reference: #TCHC-{row_id}",
+            f"Name: {data.name}",
+            f"Phone: {data.phone}",
+            f"Service: {data.service or '-'}",
+            f"Preferred time: {data.preferred_time or '-'}",
+            "",
+            "Please call this number back shortly.",
+        ],
+    )
+    return _success(row_id, "Thank you, we will call you back shortly.")
 
 
 @app.get("/api/services")

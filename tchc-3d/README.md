@@ -7,6 +7,7 @@ original FastAPI backend upgraded to `/api/*` endpoints.
 
 ```
 tchc-3d/
+├── package.json  Delegates build/start to frontend/ (for git hosts rooted here)
 ├── frontend/   Next.js 14 + TS + Tailwind v3 + R3F 3D + GSAP/Lenis + RHF/Zod
 └── backend/    FastAPI + SQLAlchemy + PostgreSQL (psycopg)
 ```
@@ -43,6 +44,19 @@ Quick local try without Postgres:
 $env:DATABASE_URL = "sqlite:///./completecare.db"
 .\.venv\Scripts\uvicorn.exe app.main:app --port 8000
 ```
+
+## Deployment (git host build)
+
+Set the host root directory to `tchc-3d` or to `tchc-3d/frontend`.
+
+- Root `tchc-3d`: the delegating `package.json` there makes
+  `npm install` succeed and `npm run build` installs and builds
+  `frontend/` (Next.js). Start command: `npm start`.
+- Root `tchc-3d/frontend`: run `npm install` and `npm run build` directly.
+
+Frontend env var `NEXT_PUBLIC_API_BASE_URL` must point at the deployed
+backend origin. The backend deploys separately from `tchc-3d/backend`
+with `uvicorn app.main:app --host 0.0.0.0 --port $PORT`.
 
 ## API
 

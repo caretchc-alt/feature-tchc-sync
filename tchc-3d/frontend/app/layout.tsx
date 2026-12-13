@@ -5,6 +5,7 @@ import Cursor from "@/components/Cursor";
 import Intro from "@/components/Intro";
 import SiteShell from "@/components/SiteShell";
 import SmoothScroll from "@/components/SmoothScroll";
+import VoiceAgent from "@/components/VoiceAgent";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -54,6 +55,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <SmoothScroll>
           <SiteShell>{children}</SiteShell>
         </SmoothScroll>
+        <VoiceAgent />
       </body>
     </html>
   );

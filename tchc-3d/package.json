@@ -1,0 +1,14 @@
+{
+  "name": "tchc-3d",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Delegates install, build and start to the Next.js app in frontend/ so git hosts rooted at tchc-3d find a package.json",
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "build": "cd frontend && npm install && npm run build",
+    "start": "cd frontend && npm start",
+    "dev": "cd frontend && npm run dev"
+  }
+}

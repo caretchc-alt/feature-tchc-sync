@@ -10,11 +10,13 @@ Validation (422 on failure, FastAPI default):
   - message:     minimum 10 characters when provided (required for contacts)
 """
 
+import asyncio
 import os
 import re
 from datetime import datetime
 
-from fastapi import FastAPI, HTTPException
+import websockets
+from fastapi import FastAPI, HTTPException, WebSocket
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import Column, DateTime, Integer, String, Text, create_engine
@@ -25,6 +27,12 @@ from .services_data import SERVICES
 DATABASE_URL = os.getenv(
     "DATABASE_URL",
     "postgresql+psycopg://postgres:postgres@localhost:5432/completecare",
+)
+
+DEEPGRAM_API_KEY = os.getenv("DEEPGRAM_API_KEY", "").strip()
+DEEPGRAM_AGENT_WS_URL = os.getenv(
+    "DEEPGRAM_AGENT_WS_URL",
+    "wss://agent.deepgram.com/v1/agent/converse",
 )
 
 _connect_args = (
@@ -274,3 +282,74 @@ def get_service(slug: str):
         if service["slug"] == slug:
             return service
     raise HTTPException(status_code=404, detail="Service not found")
+
+
+@app.websocket("/api/voice/agent")
+async def voice_agent_proxy(websocket: WebSocket):
+    await websocket.accept()
+    if not DEEPGRAM_API_KEY:
+        await websocket.send_json(
+            {
+                "type": "Error",
+                "description": "Voice agent is not configured yet. Add DEEPGRAM_API_KEY to the server environment.",
+            }
+        )
+        await websocket.close(code=1011)
+        return
+
+    try:
+        upstream = await websockets.connect(
+            DEEPGRAM_AGENT_WS_URL,
+            additional_headers={"Authorization": f"Token {DEEPGRAM_API_KEY}"},
+        )
+    except Exception:
+        try:
+            await websocket.send_json(
+                {
+                    "type": "Error",
+                    "description": "Could not connect to the voice service. Please try again, or call us.",
+                }
+            )
+            await websocket.close(code=1011)
+        except Exception:
+            pass
+        return
+
+    async def browser_to_upstream():
+        while True:
+            message = await websocket.receive()
+            if message["type"] == "websocket.disconnect":
+                return
+            data = message.get("bytes")
+            if data is not None:
+                await upstream.send(data)
+            else:
+                await upstream.send(message.get("text", ""))
+
+    async def upstream_to_browser():
+        async for message in upstream:
+            if isinstance(message, bytes):
+                await websocket.send_bytes(message)
+            else:
+                await websocket.send_text(message)
+
+    tasks = [
+        asyncio.create_task(browser_to_upstream()),
+        asyncio.create_task(upstream_to_browser()),
+    ]
+    try:
+        await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+    except Exception:
+        pass
+    finally:
+        for task in tasks:
+            task.cancel()
+        await asyncio.gather(*tasks, return_exceptions=True)
+        try:
+            await upstream.close()
+        except Exception:
+            pass
+        try:
+            await websocket.close()
+        except Exception:
+            pass

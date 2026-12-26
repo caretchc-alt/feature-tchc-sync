@@ -753,6 +753,8 @@ app.add_middleware(
         "http://127.0.0.1:3100",
         "https://www.tchc.in",
         "https://tchc.in",
+        "https://thecompletehealthcare.com",
+        "https://www.thecompletehealthcare.com",
         *_extra_origins,
     ],
     allow_origin_regex=r"https://([a-z0-9-]+\.)*tchc\.in$",

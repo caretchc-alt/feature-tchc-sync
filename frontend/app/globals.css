@@ -1,0 +1,523 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-width: 320px;
+  margin: 0;
+  background: #ffffff;
+  color: #475569;
+  font-family: var(--font-plex), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Pretty wrapping for all body copy (no widows/orphans). */
+p,
+li,
+blockquote {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+/* ---------- Calm motion ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 650ms ease,
+    transform 650ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.page-enter {
+  animation: page-arrive 600ms ease both;
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Subtle hover lift for cards (4px, calm). */
+.lift {
+  transition:
+    transform 450ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 450ms ease,
+    border-color 450ms ease;
+}
+.lift:hover {
+  transform: translateY(-4px);
+}
+
+.btn-3d {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition:
+    transform 220ms cubic-bezier(0.22, 0.61, 0.36, 1),
+    box-shadow 220ms ease,
+    filter 220ms ease,
+    background-color 220ms ease,
+    color 220ms ease,
+    border-color 220ms ease;
+}
+.btn-3d:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+}
+.btn-3d:active {
+  transform: translateY(1px) scale(0.98);
+  filter: brightness(0.98);
+}
+.btn-3d:focus-visible {
+  outline: 3px solid rgba(46, 125, 91, 0.45);
+  outline-offset: 2px;
+}
+.btn-3d:disabled {
+  opacity: 0.55;
+  transform: none;
+  pointer-events: none;
+}
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.8125rem;
+}
+.btn-icon-3d {
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  flex-shrink: 0;
+}
+.btn-primary {
+  color: #ffffff;
+  background: linear-gradient(180deg, #3a9b74 0%, #2e7d5b 55%, #256a4c 100%);
+  border-color: rgba(27, 84, 58, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(18, 58, 39, 0.45),
+    0 10px 20px rgba(46, 125, 91, 0.32);
+}
+.btn-primary:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.45),
+    inset 0 -3px 0 rgba(18, 58, 39, 0.4),
+    0 14px 26px rgba(46, 125, 91, 0.38);
+}
+.btn-primary:active {
+  box-shadow:
+    inset 0 2px 6px rgba(18, 58, 39, 0.35),
+    inset 0 -1px 0 rgba(18, 58, 39, 0.3),
+    0 4px 10px rgba(46, 125, 91, 0.28);
+}
+.btn-brand {
+  color: #ffffff;
+  background: linear-gradient(180deg, #1b78c9 0%, #0756a5 55%, #064b9b 100%);
+  border-color: rgba(4, 58, 105, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(4, 58, 105, 0.45),
+    0 10px 20px rgba(7, 86, 165, 0.3);
+}
+.btn-brand:hover {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -3px 0 rgba(4, 58, 105, 0.4),
+    0 14px 26px rgba(7, 86, 165, 0.36);
+}
+.btn-brand:active {
+  box-shadow:
+    inset 0 2px 6px rgba(4, 58, 105, 0.4),
+    inset 0 -1px 0 rgba(4, 58, 105, 0.3),
+    0 4px 10px rgba(7, 86, 165, 0.26);
+}
+.btn-light {
+  color: #10243c;
+  background: linear-gradient(180deg, #ffffff 0%, #edf2f7 100%);
+  border-color: #cfdce8;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -3px 0 rgba(16, 36, 60, 0.14),
+    0 8px 16px rgba(10, 31, 51, 0.12);
+}
+.btn-light:hover {
+  border-color: #2e7d5b;
+  box-shadow:
+    inset 0 1px 0 #ffffff,
+    inset 0 -3px 0 rgba(16, 36, 60, 0.12),
+    0 12px 22px rgba(10, 31, 51, 0.16);
+}
+.btn-light:active {
+  box-shadow:
+    inset 0 2px 6px rgba(16, 36, 60, 0.14),
+    inset 0 -1px 0 rgba(16, 36, 60, 0.1),
+    0 4px 10px rgba(10, 31, 51, 0.1);
+}
+.btn-ghost {
+  color: #ffffff;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+  border-color: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(6px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.25),
+    0 8px 16px rgba(0, 0, 0, 0.25);
+}
+.btn-ghost:hover {
+  border-color: rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    inset 0 -3px 0 rgba(0, 0, 0, 0.22),
+    0 12px 22px rgba(0, 0, 0, 0.3);
+}
+.btn-ghost:active {
+  box-shadow:
+    inset 0 2px 6px rgba(0, 0, 0, 0.3),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.2),
+    0 4px 10px rgba(0, 0, 0, 0.22);
+}
+
+@keyframes intro-card-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.94) rotate(-1.2deg);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-4px) scale(1.01) rotate(0.4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1) rotate(0deg);
+  }
+}
+.intro-card-in {
+  animation: intro-card-in 750ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes heartbeat-draw {
+  0% {
+    stroke-dashoffset: 240;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  55% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -240;
+    opacity: 0;
+  }
+}
+.heartbeat-draw {
+  stroke-dasharray: 240;
+  animation: heartbeat-draw 2.8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-3d {
+    transition: none;
+  }
+  .btn-3d:hover,
+  .btn-3d:active {
+    transform: none;
+  }
+  .intro-card-in,
+  .heartbeat-draw {
+    animation: none;
+  }
+}
+
+/* Image treatment: warm tone + very subtle film grain (0.04). */
+.photo-warm {
+  filter: sepia(0.12) saturate(1.02) contrast(1.01);
+}
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Custom green medical cursor replaces the native cursor on desktop.
+   Touch and reduced-motion visitors keep their normal cursor. */
+@media (pointer: fine) {
+  body.cursor-on,
+  body.cursor-on a,
+  body.cursor-on button,
+  body.cursor-on input,
+  body.cursor-on textarea,
+  body.cursor-on select,
+  body.cursor-on label,
+  body.cursor-on summary,
+  body.cursor-on [role="button"] {
+    cursor: none !important;
+  }
+}
+
+/* Intro logo: gentle rise-in and a hand-drawn medical cross. */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.rise-in {
+  animation: rise-in 850ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes draw-plus {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.draw-plus {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: draw-plus 650ms ease-out forwards;
+}
+@keyframes grow-line {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+.grow-line {
+  animation: grow-line 900ms cubic-bezier(0.22, 0.61, 0.36, 1) 350ms both;
+}
+
+/* Original logo entrance for the launch film: pop in with a soft pulse ring. */
+@keyframes logo-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0.68) rotate(-4deg);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.07) rotate(1.5deg);
+  }
+  75% {
+    transform: scale(0.98) rotate(0deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+.logo-pop {
+  animation: logo-pop 1050ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+@keyframes logo-ring {
+  0% {
+    opacity: 0.65;
+    transform: scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.45);
+  }
+}
+.logo-ring {
+  animation: logo-ring 2.2s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo-pop,
+  .logo-ring {
+    animation: none;
+  }
+}
+
+/* 3D animated dropdown panel and staggered options. */
+@keyframes dropdown-pop {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-14deg) translateY(-8px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateX(0deg) translateY(0) scale(1);
+  }
+}
+.dropdown-pop {
+  animation: dropdown-pop 280ms cubic-bezier(0.22, 0.61, 0.36, 1) both;
+  transform-origin: top center;
+}
+@keyframes dropdown-item {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.dropdown-item {
+  animation: dropdown-item 300ms ease-out both;
+}
+
+/* Classy launch logo motion: gentle float, shine sweep, drifting dots. */
+@keyframes float-slow {
+  from {
+    transform: translateY(0) rotate(-1deg);
+  }
+  to {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+.float-slow {
+  animation: float-slow 3.4s ease-in-out infinite alternate;
+}
+@keyframes shine-sweep {
+  0% {
+    transform: translateX(-170%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(280%) skewX(-18deg);
+  }
+}
+.shine-sweep {
+  animation: shine-sweep 1.9s ease-in-out 900ms both;
+}
+@keyframes drift-up {
+  0% {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.9;
+  }
+  75% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(-26px);
+    opacity: 0;
+  }
+}
+.drift-up {
+  animation: drift-up 4.5s ease-in-out infinite;
+}
+@keyframes blob-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.18);
+  }
+}
+.blob-pulse {
+  animation: blob-pulse 6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .dropdown-pop,
+  .dropdown-item,
+  .float-slow,
+  .shine-sweep,
+  .drift-up,
+  .blob-pulse {
+    animation: none;
+  }
+}
+
+/* Carousel dots (home hero thumbnails handle photo switching too). */
+.thumb-dot {
+  transition: width 300ms ease, background-color 300ms ease;
+}
+
+/* Care-journey scroll runway (collapsed for reduced motion). */
+.journey-tail {
+  height: 260vh;
+}
+
+/* Intro splash: slow ken-burns drift on photos. */
+@keyframes kenburns {
+  from {
+    transform: scale(1.06) translate(0.6%, 0.4%);
+  }
+  to {
+    transform: scale(1.18) translate(-1.4%, -1%);
+  }
+}
+.kenburns {
+  animation: kenburns 1.7s ease-out forwards;
+}
+
+/* Home photo strip: endless slow marquee (content duplicated in markup). */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 80s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .journey-tail {
+    height: auto;
+  }
+}

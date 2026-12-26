@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply for Job | The Complete Health Care</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f7f9fc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0756a5;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: #22d3ee; }
+    .back-link {
+      margin-left: auto;
+      text-decoration: none;
+      color: #0756a5;
+      font-weight: 700;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: color 0.2s;
+    }
+    .back-link:hover { color: #05458c; }
+
+    /* Page shell */
+    .page {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: grid;
+      grid-template-columns: 1fr 340px;
+      gap: 3rem;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .page { grid-template-columns: 1fr; gap: 2rem; }
+    }
+
+    /* Job header */
+    .job-header {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.75rem 2rem;
+      margin-bottom: 2rem;
+      box-shadow: 0 2px 10px -2px rgba(2, 6, 23, 0.03);
+    }
+    .job-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0756a5;
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 1rem;
+    }
+    .job-header h1 {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+    }
+    .job-header p {
+      color: #64748b;
+      font-size: 1rem;
+      margin-top: 0.75rem;
+    }
+
+    /* Form card */
+    .form-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      padding: 2.5rem;
+      box-shadow: 0 8px 30px -6px rgba(2, 6, 23, 0.06);
+    }
+    .form-card h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.25rem;
+    }
+    .form-card p {
+      color: #64748b;
+      margin-bottom: 2rem;
+      font-size: 1rem;
+    }
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.5rem;
+    }
+    @media (max-width: 640px) {
+      .form { grid-template-columns: 1fr; }
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+    .field.full { grid-column: 1 / -1; }
+    .field label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      padding: 0.8rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      outline: none;
+      font-family: inherit;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: #0756a5;
+      box-shadow: 0 0 0 3px rgba(7, 86, 165, 0.1);
+    }
+    .field input[type="file"] {
+      padding: 0.6rem 0.5rem;
+      background: #ffffff;
+    }
+    .field textarea { resize: vertical; min-height: 90px; }
+    .field-note {
+      font-size: 0.8rem;
+      color: #94a3b8;
+      margin-top: 0.25rem;
+    }
+
+    .submit-wrap { grid-column: 1 / -1; margin-top: 1rem; }
+    .btn-submit {
+      background: #0756a5;
+      color: #fff;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 12px;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+      width: 100%;
+    }
+    .btn-submit:hover { background: #05458c; }
+    .btn-submit:active { transform: scale(0.98); }
+
+    /* Side image panel */
+    .side-panel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 1rem;
+    }
+    .side-image {
+      width: 100%;
+      max-width: 320px;
+      border-radius: 16px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -6px rgba(2, 6, 23, 0.08);
+    }
+    .side-caption {
+      margin-top: 0.75rem;
+      text-align: center;
+      font-size: 0.9rem;
+      color: #64748b;
+      font-style: italic;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">The Complete<span>Health Care</span></a>
+    <a href="careers-jobs.html" class="back-link">&larr; Back to Jobs</a>
+  </div>
+</header>
+
+<div class="page">
+  <div class="form-column">
+    <div class="job-header">
+      <span class="job-tag">Job Application</span>
+      <h1>Applying for: TCHC-001 &bull; Staff Nurse</h1>
+      <p>Fill in your details below. Our HR team will review your application and get back to you.</p>
+    </div>
+
+    <div class="form-card">
+      <h2>Application Form</h2>
+      <p>All fields are required unless marked optional.</p>
+      <form id="applicationForm" class="form">
+        <div class="field">
+          <label>Full Name</label>
+          <input type="text" placeholder="e.g. Ravi Kumar" required />
+        </div>
+        <div class="field">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="+91 98765 43210" required />
+        </div>
+        <div class="field">
+          <label>Email ID</label>
+          <input type="email" placeholder="name@example.com" required />
+        </div>
+        <div class="field">
+          <label>Qualification</label>
+          <select required>
+            <option value="">Select qualification</option>
+            <option>GNM Nursing</option>
+            <option>B.Sc. Nursing</option>
+            <option>M.Sc. Nursing</option>
+            <option>ANM</option>
+            <option>Diploma in Caregiving</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Total Experience</label>
+          <select required>
+            <option value="">Select experience</option>
+            <option>Fresher</option>
+            <option>Less than 1 year</option>
+            <option>1&ndash;3 years</option>
+            <option>3&ndash;5 years</option>
+            <option>5+ years</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Current Location</label>
+          <input type="text" placeholder="e.g. Chennai, Tamil Nadu" required />
+        </div>
+        <div class="field full">
+          <label>Preferred Location</label>
+          <input type="text" placeholder="e.g. Anna Nagar, Chennai" required />
+        </div>
+        <div class="field">
+          <label>Expected Salary (per month)</label>
+          <input type="text" placeholder="e.g. &amp;#8377;25,000" />
+        </div>
+        <div class="field">
+          <label>Upload Resume</label>
+          <input type="file" accept=".pdf,.doc,.docx" required />
+          <p class="field-note">PDF or Word, max 5 MB</p>
+        </div>
+        <div class="field">
+          <label>Upload Photo</label>
+          <input type="file" accept="image/*" required />
+          <p class="field-note">JPG or PNG, max 2 MB</p>
+        </div>
+        <div class="submit-wrap">
+          <button type="submit" class="btn-submit">Submit Application</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <img src="https://images.unsplash.com/photo-1551082835-5109090e571e?q=80&w=800&auto=format&fit=crop" alt="Healthcare professional" class="side-image" />
+    <p class="side-caption">Join our care team &mdash; where compassion meets profession.</p>
+  </div>
+</div>
+
+</body>
+</html>

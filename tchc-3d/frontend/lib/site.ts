@@ -23,6 +23,7 @@ export const navigation: Array<[string, string]> = [
   ["Home", "/"],
   ["About", "/about"],
   ["Services", "/services"],
+  ["Careers", "/careers"],
   ["Testimonials", "/testimonial"],
   ["Contact", "/contact"],
 ];

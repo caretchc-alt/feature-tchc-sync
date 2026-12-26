@@ -83,35 +83,34 @@ export default function Cursor() {
 
   if (!enabled) return null;
 
-  const plusBar = hover ? "bg-white" : "bg-healing";
-
   return (
     <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-[999]">
-      {/* lagging medical ring */}
+      {/* + symbol cursor with click rotation & burst */}
       <div
         ref={ringRef}
         className="absolute left-0 top-0 opacity-0 transition-opacity duration-200"
       >
         <div
-          className={`relative flex h-[38px] w-[38px] items-center justify-center rounded-full border-2 transition-all duration-200 ${
-            hover
-              ? "border-healing bg-healing shadow-[0_4px_16px_rgba(46,125,91,0.45)]"
-              : "border-healing bg-white/25 backdrop-blur-[1px]"
-          } ${pressed ? "scale-90" : hover ? "scale-[1.3]" : "scale-100"}`}
+          className={`relative flex h-6 w-6 items-center justify-center transition-transform duration-300 ease-out ${
+            pressed
+              ? "rotate-90 scale-150"
+              : hover
+                ? "rotate-45 scale-125"
+                : "rotate-0 scale-100"
+          }`}
         >
-          {/* medical plus */}
-          <span className={`absolute h-[3px] w-[15px] rounded-full transition-colors ${plusBar}`} />
-          <span className={`absolute h-[15px] w-[3px] rounded-full transition-colors ${plusBar}`} />
+          <span className="absolute h-[2.5px] w-4 rounded-full bg-healing shadow-[0_0_8px_rgba(46,125,91,0.45)]" />
+          <span className="absolute h-4 w-[2.5px] rounded-full bg-healing shadow-[0_0_8px_rgba(46,125,91,0.45)]" />
         </div>
       </div>
-      {/* precise centre dot */}
+      {/* click pulse burst */}
       <div
         ref={dotRef}
         className="absolute left-0 top-0 opacity-0 transition-opacity duration-200"
       >
         <span
-          className={`block h-[5px] w-[5px] rounded-full transition-colors ${
-            hover ? "bg-white" : "bg-healing"
+          className={`block h-6 w-6 rounded-full border border-healing/60 transition-all duration-300 ease-out ${
+            pressed ? "scale-150 opacity-100" : "scale-50 opacity-0"
           }`}
         />
       </div>

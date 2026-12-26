@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Job Opportunities | The Complete Health Care</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f7f9fc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.25rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0756a5;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: #10b981; }
+    nav { margin-left: auto; display: none; gap: 1.75rem; align-items: center; }
+    @media (min-width: 768px) { nav { display: flex; } }
+    nav a {
+      text-decoration: none;
+      color: #475569;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: #0756a5; }
+    .btn-apply {
+      background: #0756a5;
+      color: #fff;
+      border: none;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s;
+    }
+    .btn-apply:hover { background: #05458c; }
+
+    /* Page shell */
+    .page {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+    }
+
+    /* Page header */
+    .page-header {
+      text-align: center;
+      margin-bottom: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 2px solid #e2e8f0;
+    }
+    .page-header .badge {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0756a5;
+      padding: 0.4rem 1rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .page-header h1 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.15;
+      margin-bottom: 0.75rem;
+    }
+    .page-header p {
+      color: #64748b;
+      font-size: 1.1rem;
+      max-width: 640px;
+      margin: 0 auto;
+    }
+
+    /* Controls */
+    .controls {
+      max-width: 900px;
+      margin: 0 auto 3rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px -4px rgba(2, 6, 23, 0.04);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 768px) {
+      .controls { grid-template-columns: 1fr 220px 160px; align-items: end; }
+    }
+    .control-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .control-group label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+    .control-group select,
+    .control-group input[type="search"] {
+      padding: 0.75rem 1rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      background: #f8fafc;
+      outline: none;
+      transition: border 0.2s, box-shadow 0.2s;
+    }
+    .control-group select:focus,
+    .control-group input[type="search"]:focus {
+      border-color: #0756a5;
+      box-shadow: 0 0 0 3px rgba(7, 86, 165, 0.1);
+    }
+
+    /* Job count */
+    .jobs-count {
+      text-align: center;
+      color: #64748b;
+      font-size: 0.95rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    /* Jobs list */
+    .jobs-list { display: flex; flex-direction: column; gap: 1rem; }
+    .job-row {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 150px 1fr 220px;
+      align-items: center;
+      gap: 0;
+      transition: box-shadow 0.2s, border-color 0.2s;
+      box-shadow: 0 2px 8px -2px rgba(2, 6, 23, 0.03);
+    }
+    @media (max-width: 900px) {
+      .job-row { grid-template-columns: 120px 1fr; }
+    }
+    @media (max-width: 640px) {
+      .job-row { grid-template-columns: 1fr; gap: 1rem; }
+    }
+    .job-row:hover {
+      border-color: #0756a5;
+      box-shadow: 0 10px 30px -6px rgba(7, 86, 165, 0.08);
+    }
+    .job-image {
+      width: 100%;
+      height: 150px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+    @media (max-width: 640px) {
+      .job-image { width: 100%; height: 140px; }
+    }
+    .job-content { padding: 1.25rem 1.5rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .job-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      align-items: baseline;
+    }
+    .job-id {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #0756a5;
+      background: #e0f2fe;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      letter-spacing: 0.4px;
+      white-space: nowrap;
+    }
+    .job-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+    .job-meta-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.9rem;
+      color: #475569;
+      font-weight: 600;
+    }
+    .job-meta-item svg { width: 16px; height: 16px; color: #64748b; }
+    .job-desc {
+      font-size: 0.95rem;
+      color: #64748b;
+      margin-top: 0.5rem;
+      line-height: 1.5;
+    }
+    .job-actions {
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+    @media (max-width: 900px) {
+      .job-actions { grid-column: 2; justify-content: flex-start; padding-left: 1.5rem; }
+    }
+    @media (max-width: 640px) {
+      .job-actions { grid-column: 1; justify-content: flex-end; padding: 1rem 1.5rem; }
+    }
+    .btn-apply-job {
+      background: #0756a5;
+      color: #fff;
+      border: none;
+      padding: 0.55rem 1.2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      text-decoration: none;
+    }
+    .btn-apply-job:hover { background: #05458c; }
+
+    /* Empty state */
+    .empty-state {
+      text-align: center;
+      padding: 5rem 1rem;
+      color: #64748b;
+    }
+    .empty-state p { font-size: 1.1rem; margin-bottom: 1.5rem; }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 3rem 2rem 2rem;
+      border-top: 1px solid #1e293b;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; }
+    .footer-brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 2rem;
+      display: inline-block;
+    }
+    .footer-brand span { color: #22d3ee; }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .footer-col h4 { color: #ffffff; font-size: 0.95rem; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+    .footer-col a { color: #94a3b8; text-decoration: none; font-size: 0.95rem; transition: color 0.2s; }
+    .footer-col a:hover { color: #22d3ee; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 1.5rem;
+      font-size: 0.85rem;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">The Complete<span>Health Care</span></a>
+    <nav>
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#" style="color:#0756a5">Careers</a>
+      <a href="#">Contact</a>
+    </nav>
+    <button class="btn-apply">Apply Now</button>
+  </div>
+</header>
+
+<div class="page">
+  <div class="page-header">
+    <span class="badge">Careers &bull; Chennai</span>
+    <h1>Job Opportunities</h1>
+    <p>Join our dedicated team of healthcare professionals and make a meaningful difference in people&rsquo;s lives.</p>
+  </div>
+
+  <div class="controls">
+    <div class="control-group">
+      <label>Search jobs</label>
+      <input type="search" placeholder="Search by title, location&hellip;" />
+    </div>
+    <div class="control-group">
+      <label>Category</label>
+      <select>
+        <option>All Categories</option>
+        <option>Nursing</option>
+        <option>Caregiving</option>
+        <option>Patient Care</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label>Experience</label>
+      <select>
+        <option>All Experience</option>
+        <option>Fresher</option>
+        <option>1&ndash;3 Years</option>
+        <option>3+ Years</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="jobs-count">Showing 8 job opportunities</div>
+
+  <div class="jobs-list">
+    <!-- Job 1 -->
+    <a href="careers-apply.html?job=TCHC-001" class="job-row">
+      <img src="https://images.unsplash.com/photo-1551082835-5109090e571e?q=80&w=800&auto=format&fit=crop" alt="Nurse checking blood pressure" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-001</span>
+          <h3 class="job-title">Staff Nurse</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Chennai</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 2+ Years</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path><path d="M12 3v15"></path></svg> 4 Vacancies</div>
+        <p class="job-desc">Provide skilled nursing care, administer medications, and monitor patient health in home and clinical settings.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 2 -->
+    <a href="careers-apply.html?job=TCHC-002" class="job-row">
+      <img src="https://images.unsplash.com/photo-1579684347680-de6e427eb6b1?q=80&w=800&auto=format&fit=crop" alt="Home care nurse" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-002</span>
+          <h3 class="job-title">Home Care Nurse</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Anna Nagar</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 1&ndash;3 Years</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 2 Vacancies</div>
+        <p class="job-desc">Deliver personalized nursing care and support to patients recovering at home, ensuring comfort and safety.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 3 -->
+    <a href="careers-apply.html?job=TCHC-003" class="job-row">
+      <img src="https://images.unsplash.com/photo-1544717297-fa652579348c?q=80&w=800&auto=format&fit=crop" alt="GNM nurse patient assessment" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-003</span>
+          <h3 class="job-title">GNM Nurse</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Velachery</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 3+ Years</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 3 Vacancies</div>
+        <p class="job-desc">Perform comprehensive patient assessments, assist physicians, and maintain clinical records with precision.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 4 -->
+    <a href="careers-apply.html?job=TCHC-004" class="job-row">
+      <img src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?q=80&w=800&auto=format&fit=crop" alt="B.Sc nurse monitoring equipment" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-004</span>
+          <h3 class="job-title">B.Sc. Nurse</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> T. Nagar</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 1 Year</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 5 Vacancies</div>
+        <p class="job-desc">Monitor patient vitals using clinical equipment and provide graduate-level nursing support across shifts.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 5 -->
+    <a href="careers-apply.html?job=TCHC-005" class="job-row">
+      <img src="https://images.unsplash.com/photo-1585286737711-a7f90a3bea1b?q=80&w=800&auto=format&fit=crop" alt="Caregiver assisting elderly walking" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-005</span>
+          <h3 class="job-title">Caregiver</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Adyar</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Fresher</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 6 Vacancies</div>
+        <p class="job-desc">Offer compassionate daily living support, mobility assistance, and companionship to elderly clients.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 6 -->
+    <a href="careers-apply.html?job=TCHC-006" class="job-row">
+      <img src="https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?q=80&w=800&auto=format&fit=crop" alt="Caretaker assisting mobility indoors" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-006</span>
+          <h3 class="job-title">Caretaker</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Mylapore</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Fresher</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 4 Vacancies</div>
+        <p class="job-desc">Assist elderly individuals with indoor mobility, transfers, and daily personal care in a safe home environment.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 7 -->
+    <a href="careers-apply.html?job=TCHC-007" class="job-row">
+      <img src="https://images.unsplash.com/photo-1612747024501-f4640d4e92ae?q=80&w=800&auto=format&fit=crop" alt="Nanny holding newborn baby" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-007</span>
+          <h3 class="job-title">Nanny / Baby Caregiver</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Besant Nagar</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> 1 Year</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 2 Vacancies</div>
+        <p class="job-desc">Provide nurturing care for newborns and infants, including feeding, soothing, and daily routines.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+
+    <!-- Job 8 -->
+    <a href="careers-apply.html?job=TCHC-008" class="job-row">
+      <img src="https://images.unsplash.com/photo-1551604782-8c488c1b67f5?q=80&w=800&auto=format&fit=crop" alt="Patient care assistant supporting mobility" class="job-image" />
+      <div class="job-content">
+        <div class="job-meta">
+          <span class="job-id">TCHC-008</span>
+          <h3 class="job-title">Patient Care Assistant</h3>
+        </div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Nungambakkam</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline></svg> Fresher</div>
+        <div class="job-meta-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><path d="M12 3v15"></path></svg> 3 Vacancies</div>
+        <p class="job-desc">Support patients with mobility, meals, hygiene, and daily care activities under nursing supervision.</p>
+      </div>
+      <div class="job-actions">
+        <button class="btn-apply-job">Apply Now &rarr;</button>
+      </div>
+    </a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">The Complete<span>Health Care</span></div>
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#">Home Nursing</a></li>
+          <li><a href="#">Elder Care</a></li>
+          <li><a href="#">Physiotherapy</a></li>
+          <li><a href="#">Doctor Visit</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Reach Us</h4>
+        <ul>
+          <li><a href="#">Chennai, Tamil Nadu</a></li>
+          <li><a href="#">+91 98765 43210</a></li>
+          <li><a href="#">care@thecompletehealthcare.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">&copy; 2026 The Complete Health Care. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

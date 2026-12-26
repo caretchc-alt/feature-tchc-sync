@@ -84,7 +84,7 @@ export default function AnimatedSelect({
             setOpen(true);
           }
         }}
-        className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3 text-left text-[15px] font-medium outline-none transition-all duration-300 ${triggerCls}`}
+        className={`group flex h-[46px] w-full items-center justify-between gap-3 rounded-xl border px-4 text-left text-sm font-medium outline-none transition-all duration-300 ${triggerCls}`}
       >
         <span className={`truncate ${selected ? "" : dark ? "text-blue-100/50" : "text-slate-400"}`}>
           {selected ? selected.label : placeholder}

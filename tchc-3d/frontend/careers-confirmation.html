@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Application Submitted | The Complete Health Care</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      background: #f7f9fc;
+      color: #0f172a;
+      line-height: 1.6;
+    }
+
+    /* Header */
+    header {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 1.25rem 2rem;
+    }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+    }
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0756a5;
+      letter-spacing: -0.5px;
+      text-decoration: none;
+    }
+    .logo span { color: #22d3ee; }
+
+    /* Page shell */
+    .page {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem 4rem;
+      text-align: center;
+    }
+
+    /* Success panel */
+    .success-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 24px;
+      padding: 3rem 2rem;
+      box-shadow: 0 10px 40px -8px rgba(2, 6, 23, 0.06);
+      margin-bottom: 2rem;
+    }
+    .tick {
+      width: 96px;
+      height: 96px;
+      background: #dcfce7;
+      color: #16a34a;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 24px -4px rgba(22, 163, 74, 0.25);
+      animation: pop 0.6s ease backwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.6); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .success-card h1 {
+      font-size: 2rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 0.5rem;
+    }
+    .success-card p {
+      color: #64748b;
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+
+    /* Details table */
+    .details {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 2rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+    .details h3 {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+    .details h3 svg { width: 20px; height: 20px; color: #0756a5; }
+    .detail-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid #e2e8f0;
+      font-size: 1rem;
+    }
+    .detail-row:last-child { border-bottom: none; }
+    .detail-row .label { color: #64748b; font-weight: 600; }
+    .detail-row .value { color: #0f172a; font-weight: 700; }
+
+    /* Message */
+    .message {
+      font-size: 1.05rem;
+      color: #475569;
+      margin-bottom: 2.5rem;
+      font-weight: 600;
+    }
+
+    /* Next steps */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      margin-bottom: 2.5rem;
+      text-align: left;
+    }
+    .step {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.2rem;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      background: #e0f2fe;
+      color: #0756a5;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 0.9rem 1.6rem;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .btn-primary {
+      background: #0756a5;
+      color: #ffffff;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: #05458c; }
+    .btn-ghost {
+      background: transparent;
+      color: #0756a5;
+      border: 2px solid #0756a5;
+    }
+    .btn-ghost:hover { background: #e0f2fe; }
+
+    /* Footer */
+    footer {
+      background: #0f172a;
+      color: #94a3b8;
+      padding: 2rem;
+      border-top: 1px solid #1e293b;
+    }
+    .footer-inner { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .footer-brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 1rem;
+      display: inline-block;
+    }
+    .footer-brand span { color: #22d3ee; }
+    .footer-bottom {
+      border-top: 1px solid #1e293b;
+      padding-top: 1rem;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">The Complete<span>Health Care</span></a>
+  </div>
+</header>
+
+<div class="page">
+  <div class="success-card">
+    <div class="tick">&#10004;</div>
+    <h1>Application Submitted Successfully</h1>
+    <p>Thank you for applying to join our care team.</p>
+
+    <div class="details">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="18" y1="8" x2="23" y2="13"></line><line x1="9" y1="8" x2="15" y2="8"></line></svg> Application Details</h3>
+      <div class="detail-row">
+        <span class="label">Application ID</span>
+        <span class="value">APP-TCHC-8842</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Job ID</span>
+        <span class="value">TCHC-001</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Job Title</span>
+        <span class="value">Staff Nurse</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Applicant Name</span>
+        <span class="value">Ravi Kumar</span>
+      </div>
+      <div class="detail-row">
+        <span class="label">Mobile Number</span>
+        <span class="value">+91 98765 43210</span>
+      </div>
+    </div>
+
+    <p class="message">Our HR team will contact you soon.</p>
+
+    <h3 style="font-size:1.1rem;font-weight:800;color:#0f172a;margin-bottom:1rem;text-align:left;">Next Steps</h3>
+    <div class="steps">
+      <div class="step">
+        <span class="step-num">1</span>
+        <span>Application Received</span>
+      </div>
+      <div class="step">
+        <span class="step-num">2</span>
+        <span>HR Screening</span>
+      </div>
+      <div class="step">
+        <span class="step-num">3</span>
+        <span>Interview</span>
+      </div>
+      <div class="step">
+        <span class="step-num">4</span>
+        <span>Joining</span>
+      </div>
+    </div>
+
+    <div class="buttons">
+      <button class="btn btn-primary" onclick="location.href='careers-jobs.html'">Back to Jobs</button>
+      <a href="#" class="btn btn-ghost">Go to Home</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">The Complete<span>Health Care</span></div>
+    <div class="footer-bottom">&copy; 2026 The Complete Health Care. All rights reserved.</div>
+  </div>
+</footer>
+
+</body>
+</html>

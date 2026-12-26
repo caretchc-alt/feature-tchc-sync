@@ -62,7 +62,9 @@ const coreRaw: Array<
       "Professional injection and infusion support at home, delivered by trained nursing staff with attention to hygiene, comfort, and your care plan.",
     features: ["Nurse-led administration", "Hygiene and comfort", "Observation during care"],
     image: "/services/injection.jpg",
-    alt: "Indian community health worker giving an injection during a home visit",
+    alt: "Nurse administering an injection to a patient at home",
+    // TODO: Replace image. Current shows elderly assistance, not injection.
+    // Required: Nurse administering injection with syringe and gloves.
     seoPath: "/injectionAndInfusionServicesInAnnaNagar",
     seoTitle: "Injection & Infusion Services",
     scene: "syringe",
@@ -77,7 +79,9 @@ const coreRaw: Array<
       "Careful wound cleaning, dressing changes, and follow-up support to help make recovery at home safer and more comfortable.",
     features: ["Wound cleaning", "Dressing changes", "Healing progress checks"],
     image: "/services/dressing.jpg",
-    alt: "Nurse assisting a patient with wound dressing at home",
+    alt: "Nurse changing a patient's wound dressing with sterile gauze",
+    // TODO: Replace image. Current shows consultation, not wound dressing.
+    // Required: Nurse changing wound dressing with sterile gauze and medical supplies.
     seoPath: "/dressingCareServicesInAnnaNagar",
     seoTitle: "Dressing Care Services",
     scene: "bandage",
@@ -92,7 +96,8 @@ const coreRaw: Array<
       "Skilled nursing at home for ongoing health needs, recovery, and support with care routines, planned around each patient and family.",
     features: ["Daily nursing routines", "Post-hospital support", "Family care guidance"],
     image: "/services/nursing.jpg",
-    alt: "Indian home nurse checking an elderly woman's blood pressure",
+    alt: "Home nurse checking an elderly patient's blood pressure",
+    // KEEP - appropriate home nursing image.
     seoPath: "/homeNursingServicesInAnnaNagar",
     seoTitle: "Home Nursing Services",
     scene: "carekit",
@@ -107,7 +112,9 @@ const coreRaw: Array<
       "Warm, respectful assistance with daily routines, mobility, medication reminders, and companionship for older adults at home.",
     features: ["Mobility assistance", "Daily personal care", "Companionship"],
     image: "/services/elder.jpg",
-    alt: "Nurse checking a senior's blood pressure in a Chennai home",
+    alt: "Caregiver assisting an older adult with daily routines at home",
+    // TODO: Improve image. Current shows BP examination by doctor.
+    // Required: More representative of daily elderly care (mobility, companionship, daily living).
     seoPath: "/elderCareServicesInAnnaNagar",
     seoTitle: "Elder Care Services",
     scene: "elder-home",
@@ -122,7 +129,9 @@ const coreRaw: Array<
       "Personalised support for patients who need help at home, combining attentive caregiving with nursing support suited to their needs.",
     features: ["Daily living assistance", "Care routine support", "Family updates"],
     image: "/services/patient.jpg",
-    alt: "Community health worker with families in Telangana",
+    alt: "Home-care nurse assisting a patient with personal care in a bedroom",
+    // TODO: Replace image. Current shows outdoor cleaning work, completely unrelated.
+    // Required: Home-care nurse assisting patient with personal care in a bedroom.
     seoPath: "/patientHomeCareServicesInAnnaNagar",
     seoTitle: "Patient Home Care Services",
     scene: "elder-home",
@@ -137,7 +146,9 @@ const coreRaw: Array<
       "Specialist home nursing support for tracheostomy care, including hygiene, observation, and family guidance as part of an individual care plan.",
     features: ["Stoma hygiene", "Airway care support", "Observation and guidance"],
     image: "/services/tracheostomy.jpg",
-    alt: "Nurse in a sari providing home healthcare to a senior",
+    alt: "Nurse providing tracheostomy tube and stoma care",
+    // TODO: Replace image. Current shows BP checking, not tracheostomy care.
+    // Required: Nurse providing tracheostomy tube and stoma care with clinical supplies.
     seoPath: "/tracheostomyNursingCareServicesInAnnaNagar",
     seoTitle: "Tracheostomy Nursing Care",
     scene: "clinical",
@@ -152,7 +163,9 @@ const coreRaw: Array<
       "At-home nursing assistance with Ryles tube feeding, safe positioning, hygiene, and monitoring in line with the patient’s care instructions.",
     features: ["Feeding routine assistance", "Safe positioning", "Clean handling"],
     image: "/services/ryles.jpg",
-    alt: "Indian home nurse providing bedside care to an older patient",
+    alt: "Nurse providing feeding through a Ryles tube",
+    // TODO: Replace image. Current shows BP checking, not tube feeding.
+    // Required: Nurse providing prescribed feeding through a Ryles tube.
     seoPath: "/rylesTubeFeedingServicesInAnnaNagar",
     seoTitle: "Ryles Tube Feeding Services",
     scene: "clinical",
@@ -167,7 +180,8 @@ const coreRaw: Array<
       "Dependable bedside support for people with limited mobility, including daily care, comfort, positioning, and assistance for family caregivers.",
     features: ["Comfort and positioning", "Personal care", "Support for family caregivers"],
     image: "/services/bedridden.jpg",
-    alt: "Caregiver helping an older man with care at home",
+    alt: "Caregiver attending to a bedridden patient at the bedside",
+    // KEEP - appropriate bedridden patient care image.
     seoPath: "/bedriddenPatientServicesInAnnaNagar",
     seoTitle: "Bedridden Patient Care Services",
     scene: "elder-home",
@@ -182,7 +196,9 @@ const coreRaw: Array<
       "Convenient physiotherapy at home to support mobility, strength, and recovery through exercises guided by a care professional.",
     features: ["Guided exercises", "Mobility and balance", "Recovery at home"],
     image: "/services/physio.jpg",
-    alt: "Physiotherapist guiding an elderly Indian woman through home exercises",
+    alt: "Physiotherapist guiding patient through mobility exercises at home",
+    // TODO: Improve image. Current shows nurse holding arm without clear exercise.
+    // Required: Clear physiotherapy exercise scene with patient and therapist.
     seoPath: "/physiotherapyServicesInAnnaNagar",
     seoTitle: "Physiotherapy Services",
     scene: "physio",
@@ -197,7 +213,9 @@ const coreRaw: Array<
       "Personal assistance and companionship for older adults who want to continue living safely and comfortably in familiar surroundings.",
     features: ["Daily routine support", "Companionship", "Help around the home"],
     image: "/services/elderHome.jpg",
-    alt: "Home attendant supporting an older adult in Chennai",
+    alt: "Home attendant supporting an older adult with daily living at home",
+    // TODO: Improve image. Current shows leg examination rather than everyday assistance.
+    // Required: Everyday assistance scene - daily routine support, companionship.
     seoPath: "/elderHomeCareServicesInAnnaNagar",
     seoTitle: "Elder Home Care Services",
     scene: "elder-home",
@@ -212,7 +230,8 @@ const coreRaw: Array<
       "A supportive companion for hospital visits who can help with travel, navigation, and practical assistance during appointments.",
     features: ["Visit coordination", "Travel assistance", "A reassuring companion"],
     image: "/services/hospital.jpg",
-    alt: "Doctor visiting an elderly patient at home in Chennai",
+    alt: "Nurse assisting an elderly person during a hospital visit",
+    // KEEP - suitable hospital visit assistant image.
     seoPath: "/hospitalVisitAssistantServicesInAnnaNagar",
     seoTitle: "Hospital Visit Assistant Services",
     scene: "elder-home",
@@ -261,7 +280,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Arrange a doctor visit at home for an assessment, health questions, and guidance on suitable next steps.",
     features: ["Home visit request", "Health assessment", "Care plan guidance"],
     image: "/services/doctor-visit-at-home.jpg",
-    alt: "Doctor visiting an older Indian woman at home",
+    alt: "Doctor examining a patient during a home visit",
+    // TODO: Improve image. Current setting looks more like a clinic than a home.
+    // Required: Doctor visiting patient in a home setting.
     scene: "carekit",
     variant: "standard",
   },
@@ -273,7 +294,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Request a convenient general health check at home, with the care team helping coordinate the visit.",
     features: ["Routine health review", "Convenient home visit", "Next-step guidance"],
     image: "/services/general-check-up-at-home.jpg",
-    alt: "Community health worker distributing medicine to children in Telangana",
+    alt: "Nurse checking BP and temperature of a patient at home",
+    // TODO: Replace image. Current shows community/public health activity, not home check-up.
+    // Required: Nurse checking BP and temperature of a patient at home.
     scene: "carekit",
     variant: "standard",
   },
@@ -285,7 +308,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Compassionate support for people living with serious illness, planned around comfort, dignity, and family needs.",
     features: ["Comfort and daily support", "Family communication", "Care coordination"],
     image: "/services/palliative-care.jpg",
-    alt: "Community health workers at a weekly health meeting in Telangana",
+    alt: "Nurse providing compassionate bedside care to a seriously ill patient",
+    // TODO: Replace image. Current shows a group meeting, not individual patient care.
+    // Required: Nurse providing compassionate bedside care to a seriously ill patient.
     scene: "elder-home",
     variant: "elder",
   },
@@ -296,8 +321,9 @@ const additionalRaw: AdditionalRaw[] = [
     description:
       "Practical, respectful help at home for patients and families managing changing care needs.",
     features: ["Daily routine support", "Personal assistance", "Family guidance"],
-    image: "/services/supportive-care.jpg",
+image: "/services/supportive-care.jpg",
     alt: "Nurse supporting an older adult at home",
+    // KEEP - suitable supportive care image.
     scene: "elder-home",
     variant: "elder",
   },
@@ -309,7 +335,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Discuss hospital-level care needs at home with our team. Services are arranged only after clinical assessment and availability review.",
     features: ["Care needs assessment", "Nursing coordination", "Family updates"],
     image: "/services/icu-care-at-home.jpg",
-    alt: "Woman doctor treating a patient in intensive care",
+    alt: "Nurse monitoring a patient in a home ICU setup with equipment",
+    // TODO: Replace image. Current shows nurse in hospital without a patient.
+    // Required: Nurse monitoring patient in home ICU setup with equipment.
     scene: "clinical",
     variant: "clinical",
   },
@@ -321,7 +349,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Ask our team about arranging an ECG at home and coordinating the next step with your clinician.",
     features: ["Home service request", "Test coordination", "Result follow-up guidance"],
     image: "/services/ecg-service.jpg",
-    alt: "Patient undergoing EKG testing",
+    alt: "Nurse attaching ECG electrodes to a patient's chest",
+    // TODO: Replace image. Current shows doctor with stethoscope, not ECG machine.
+    // Required: Nurse attaching ECG electrodes with ECG equipment visible.
     scene: "clinical",
     variant: "standard",
   },
@@ -333,7 +363,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Arrange a home sample collection request for available laboratory tests, subject to location and schedule.",
     features: ["Collection coordination", "Convenient home visit", "Test-specific scheduling"],
     image: "/services/lab-test-at-home.jpg",
-    alt: "Clinical pathology blood testing laboratory",
+    alt: "Nurse collecting a blood sample from a patient at home",
+    // TODO: Replace image. Current shows laboratory, not home sample collection.
+    // Required: Nurse collecting blood sample from patient at home.
     scene: "carekit",
     variant: "standard",
   },
@@ -345,7 +377,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Request nursing support for bed sore dressing and skin care, planned with attention to comfort and the patient’s care instructions.",
     features: ["Dressing support", "Comfort-focused care", "Family guidance"],
     image: "/services/bed-sore-dressing.jpg",
-    alt: "Nurse providing wound dressing care",
+    alt: "Nurse dressing a pressure sore on a bedridden patient's skin",
+    // TODO: Replace image. Current shows old photo without wound dressing.
+    // Required: Nurse carefully dressing a pressure sore on bedridden patient's skin.
     scene: "bandage",
     variant: "standard",
   },
@@ -357,7 +391,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Arrange wound dressing support at home and discuss the patient’s care instructions with the nursing team.",
     features: ["Wound dressing support", "Hygiene and comfort", "Follow-up coordination"],
     image: "/services/diabetic-wound-dressing.jpg",
-    alt: "Healthcare professional at a medical clinic",
+    alt: "Nurse performing diabetic foot wound dressing with sterile supplies",
+    // TODO: Replace image. Current shows a building, not diabetic wound care.
+    // Required: Nurse performing diabetic foot wound dressing using sterile supplies.
     scene: "bandage",
     variant: "standard",
   },
@@ -369,7 +405,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Contact our team to discuss catheter care needs and arrange appropriate nursing support at home.",
     features: ["Care needs discussion", "Nursing coordination", "Hygiene guidance"],
     image: "/services/catheterization.jpg",
-    alt: "Urinary catheterization procedure",
+    alt: "Nurse providing catheter care to a patient",
+    // TODO: Replace image. Current shows catheter tube alone without patient or nurse.
+    // Required: Nurse providing appropriate catheter care to a patient.
     scene: "clinical",
     variant: "standard",
   },
@@ -381,7 +419,9 @@ const additionalRaw: AdditionalRaw[] = [
       "Ask about arranging nebulization support at home in line with the patient’s clinician-provided instructions.",
     features: ["Equipment use guidance", "Comfortable setup", "Care team coordination"],
     image: "/services/nebulization.jpg",
-    alt: "Health professional preparing nebulizer equipment for a patient",
+    alt: "Patient receiving nebulization through a mask with nurse assisting",
+    // TODO: Improve image. Current shows nebulizer equipment without patient.
+    // Required: Patient receiving nebulization through a mask while nurse assists.
     scene: "clinical",
     variant: "standard",
   },
@@ -393,7 +433,8 @@ const additionalRaw: AdditionalRaw[] = [
       "Call our team to ask about ambulance availability and urgent patient transport coordination. Availability depends on location and response conditions.",
     features: ["Transport enquiry", "Location coordination", "Family communication"],
     image: "/services/ambulance.jpg",
-    alt: "Ambulance in India",
+    alt: "Ambulance vehicle for urgent patient transport",
+    // KEEP - correct subject (ambulance vehicle).
     scene: "ambulance",
     variant: "standard",
   },

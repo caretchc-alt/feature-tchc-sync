@@ -2,6 +2,11 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-fraunces: Georgia, Cambria, "Times New Roman", serif;
+  --font-plex: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
 html {
   scroll-behavior: smooth;
 }
